@@ -1,0 +1,153 @@
+{
+  "datasets": {
+    "concession_transactions": {
+      "columns": [
+        "txn_id",
+        "game_id",
+        "stand_id",
+        "terminal_id",
+        "cashier_staff_id",
+        "txn_ts",
+        "ingested_ts",
+        "item_count",
+        "primary_category",
+        "gross_amount_usd",
+        "discount_amount_usd",
+        "tax_amount_usd",
+        "net_amount_usd",
+        "tender_type"
+      ],
+      "csv": "csv/concession_transactions.csv",
+      "parquet": "parquet/concession_transactions.parquet",
+      "row_count": 13532,
+      "sha256": "6326a95300632e32eb42e7c50d0d7574079a5c1c91a9adff58533a1d241f43da"
+    },
+    "games": {
+      "columns": [
+        "game_id",
+        "season",
+        "game_seq",
+        "game_date",
+        "day_of_week",
+        "is_day_game",
+        "opponent",
+        "opponent_draw_factor",
+        "promo_code",
+        "promo_flag",
+        "weather_condition",
+        "temp_f",
+        "wind_mph",
+        "precip_in",
+        "gates_open_ts",
+        "scheduled_first_pitch_ts",
+        "actual_first_pitch_ts",
+        "final_out_ts",
+        "delay_minutes",
+        "game_duration_minutes",
+        "tickets_sold",
+        "turnstile_attendance"
+      ],
+      "csv": "csv/games.csv",
+      "parquet": "parquet/games.parquet",
+      "row_count": 81,
+      "sha256": "099588b1a7afa3ec4cf1fae33d7b6a5abdf4c1186ca92c19403812ffdcbc2eba"
+    },
+    "incident_reports": {
+      "columns": [
+        "incident_id",
+        "game_id",
+        "reported_ts",
+        "resolved_ts",
+        "response_minutes",
+        "incident_type",
+        "severity",
+        "location_type",
+        "location_id",
+        "reported_by_staff_id",
+        "resulted_in_ejection",
+        "medical_transport",
+        "status",
+        "narrative"
+      ],
+      "csv": "csv/incident_reports.csv",
+      "parquet": "parquet/incident_reports.parquet",
+      "row_count": 151,
+      "sha256": "3dd9668a719a77c531ac9c1c9cfca21080af5537fb1be25dd9c300a0023908cb"
+    },
+    "parking_sessions": {
+      "columns": [
+        "session_id",
+        "game_id",
+        "lot_id",
+        "entry_ts",
+        "exit_ts",
+        "dwell_minutes",
+        "vehicle_type",
+        "rate_plan",
+        "payment_method",
+        "amount_usd",
+        "attendant_staff_id"
+      ],
+      "csv": "csv/parking_sessions.csv",
+      "parquet": "parquet/parking_sessions.parquet",
+      "row_count": 5037,
+      "sha256": "56e6cf7c14ce2aad182a9ef612248bdbedf917b740540e8e7fa987e331022569"
+    },
+    "staffing_shifts": {
+      "columns": [
+        "shift_id",
+        "game_id",
+        "staff_id",
+        "role",
+        "department",
+        "assignment_zone",
+        "scheduled_start_ts",
+        "scheduled_end_ts",
+        "clock_in_ts",
+        "clock_out_ts",
+        "scheduled_hours",
+        "actual_hours",
+        "hourly_rate_usd",
+        "labor_cost_usd",
+        "is_overtime"
+      ],
+      "csv": "csv/staffing_shifts.csv",
+      "parquet": "parquet/staffing_shifts.parquet",
+      "row_count": 4860,
+      "sha256": "fe436be83d1f9dbc6c1cf2971b14484e97cd1b508296759fc3d3c095187a5f6c"
+    },
+    "ticket_scans": {
+      "columns": [
+        "scan_id",
+        "game_id",
+        "gate",
+        "device_type",
+        "device_id",
+        "ticket_medium",
+        "scan_result",
+        "seat_section",
+        "scan_ts",
+        "ingested_ts"
+      ],
+      "csv": "csv/ticket_scans.csv",
+      "parquet": "parquet/ticket_scans.parquet",
+      "row_count": 10064,
+      "sha256": "6a02ca01aa0e7f3a8efc7ec8d207db31b6a20d59a13a99ef76a9e339e07aace6"
+    }
+  },
+  "generator_version": "1.0.0",
+  "scale": "small",
+  "season": 2027,
+  "seed": 20270405,
+  "seeded_anomalies": {
+    "duplicate_transaction_ids": 80,
+    "late_transactions": 120,
+    "null_staff_id_shifts": 97,
+    "offline_stand_backfill": 24,
+    "offline_stand_game_index": 37,
+    "offline_stand_id": "ST-204",
+    "rain_delay_game_index": 52,
+    "rain_delay_minutes": 78,
+    "weather_hold_incidents": 3
+  }
+}
